@@ -1,0 +1,86 @@
+<MainScreen>:
+    rv: rv
+    orientation: 'vertical'
+    BoxLayout:
+        size_hint_y: None
+        height: 50
+        spacing: 5
+        padding: 5
+        Button:
+            text: '添加'
+            on_press: root.add_record()
+        Button:
+            text: '编辑'
+            on_press: root.edit_record()
+        Button:
+            text: '删除'
+            on_press: root.delete_record()
+        Button:
+            text: '导出Excel'
+            on_press: root.export_excel()
+        Button:
+            text: '清空全部'
+            on_press: root.clear_all()
+        Spinner:
+            id: filter_spinner
+            text: '全部'
+            values: ['全部']
+            on_text: 
+                root.filter_date = self.text
+                root.load_data()
+        Label:
+            id: status_label
+            text: '就绪'
+
+    RecycleView:
+        id: rv
+        data: []
+        viewclass: 'InventoryItem'
+        RecycleBoxLayout:
+            default_size: None, 40
+            default_size_hint: 1, None
+            size_hint_y: None
+            height: self.minimum_height
+            orientation: 'vertical'
+            spacing: 2
+
+<InventoryItem>:
+    orientation: 'horizontal'
+    size_hint_y: None
+    height: 40
+    Label:
+        id: lbl_id
+        text: ''
+        size_hint_x: 0.5
+    Label:
+        id: lbl_date
+        text: ''
+        size_hint_x: 1
+    Label:
+        id: lbl_product
+        text: ''
+        size_hint_x: 1.2
+    Label:
+        id: lbl_qty
+        text: ''
+        size_hint_x: 0.8
+    Label:
+        id: lbl_box
+        text: ''
+        size_hint_x: 0.8
+    Label:
+        id: lbl_items
+        text: ''
+        size_hint_x: 1
+    Label:
+        id: lbl_backup
+        text: ''
+        size_hint_x: 1
+    Label:
+        id: lbl_total
+        text: ''
+        size_hint_x: 1
+    Label:
+        id: lbl_value
+        text: ''
+        size_hint_x: 1.2
