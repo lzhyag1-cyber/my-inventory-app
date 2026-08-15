@@ -31,7 +31,7 @@ jobs:
         buildozer ios debug
 
     - name: Upload .ipa artifact
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: inventory-app
         path: bin/*.ipa
