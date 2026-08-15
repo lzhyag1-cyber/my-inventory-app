@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-13
 
     steps:
     - name: Checkout code
@@ -18,17 +18,22 @@ jobs:
       with:
         python-version: '3.9'
 
-    - name: Install dependencies
+    - name: Install build tools (autoconf etc.)
+      run: |
+        brew install autoconf automake libtool
+
+    - name: Install Python dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install Cython
-        pip install kivy
-        pip install buildozer
-        pip install openpyxl
+        pip install Cython -i https://pypi.tuna.tsinghua.edu.cn/simple
+        pip install kivy -i https://pypi.tuna.tsinghua.edu.cn/simple
+        pip install buildozer -i https://pypi.tuna.tsinghua.edu.cn/simple
+        pip install openpyxl -i https://pypi.tuna.tsinghua.edu.cn/simple
 
     - name: Build with Buildozer
       run: |
         buildozer ios debug
+      timeout-minutes: 30
 
     - name: Upload .ipa artifact
       uses: actions/upload-artifact@v4
