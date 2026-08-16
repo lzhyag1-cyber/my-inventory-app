@@ -1,0 +1,42 @@
+name: iOS Build
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-13
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.9'
+
+    - name: Install build tools (autoconf etc.)
+      run: |
+        brew install autoconf automake libtool
+
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install Cython -i https://pypi.tuna.tsinghua.edu.cn/simple
+        pip install kivy -i https://pypi.tuna.tsinghua.edu.cn/simple
+        pip install buildozer -i https://pypi.tuna.tsinghua.edu.cn/simple
+        pip install openpyxl -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+    - name: Build with Buildozer
+      run: |
+        buildozer ios debug
+      timeout-minutes: 30
+
+    - name: Upload .ipa artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: inventory-app
+        path: bin/*.ipa
